@@ -51,7 +51,10 @@ cd "<parent>/<name>"
    ID=$(gh api user --jq .id); git config user.name <account>
    git config user.email "${ID}+<account>@users.noreply.github.com"
    ```
-   If the user works with HTTPS and several accounts, run `gh auth setup-git` once if pushes fail.
+   If a push is rejected because git authenticates with another GitHub account, do not change the
+   user's global config on your own: explain that a credential helper choosing the account by repo
+   owner is needed (`credential.https://github.com.useHttpPath=true` + a helper calling
+   `gh auth token -u <owner>`), and ask before setting it up.
 7. Fill `docs/PROJECT.md` (remove `status: uninitialized`), initialize `docs/STATUS.md`, create the first
    journal entry.
 8. Commit `init: <name>` and push. Tell the user the project is ready and to open a new agent session
