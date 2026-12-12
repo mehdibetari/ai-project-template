@@ -1,0 +1,23 @@
+# Données locales sensibles (voir AGENTS.md §6)
+.local/
+*.local.md
+.env
+.env.*
+!.env.example
+
+# Clés et certificats
+*.pem
+*.key
+*.p12
+*.pfx
+*.ovpn
+id_rsa*
+id_ed25519*
+*.kdbx
+
+# Réglages personnels des agents
+.claude/settings.local.json
+
+# Système
+.DS_Store
+Thumbs.db
