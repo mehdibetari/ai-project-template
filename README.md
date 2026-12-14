@@ -45,7 +45,7 @@ CLAUDE.md                 → @AGENTS.md
 .local.example/config.md  modèle pour les infos sensibles locales (.local/ est ignoré par git)
 docs/
   PROJECT.md              fiche d'identité du projet
-  STATUS.md               état actuel, plan, prochaine étape
+  STATUS.md               état (en-cours/en-pause/termine/abandonne), plan, prochaines actions
   DECISIONS.md            décisions et échecs (avec le pourquoi)
   journal/                une entrée par session (_TEMPLATE.md)
 ```

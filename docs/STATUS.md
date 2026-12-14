@@ -1,3 +1,8 @@
+---
+suivi: 1
+etat: en-cours
+---
+
 # État actuel
 
 > Réécrit à chaque étape. Court : c'est la première chose lue à la reprise.
@@ -13,9 +18,9 @@
 - [ ] <étape 1>
 - [ ] <étape 2>
 
-## Prochaine étape
+## Prochaines actions
 
-<Ce qu'on fait en reprenant.>
+- [ ] <action concrète à faire en reprenant, la plus urgente en premier>
 
 ## Questions ouvertes / bloquants
 

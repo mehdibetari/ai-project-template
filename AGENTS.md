@@ -55,7 +55,7 @@ cd "<parent>/<name>"
    user's global config on your own: explain that a credential helper choosing the account by repo
    owner is needed (`credential.https://github.com.useHttpPath=true` + a helper calling
    `gh auth token -u <owner>`), and ask before setting it up.
-7. Fill `docs/PROJECT.md` (remove `status: uninitialized`), initialize `docs/STATUS.md`, create the first
+7. Fill `docs/PROJECT.md` (remove `status: uninitialized`), initialize `docs/STATUS.md` (`etat: en-cours`), create the first
    journal entry.
 8. Commit `init: <name>` and push. Tell the user the project is ready and to open a new agent session
    **inside** the new folder (the instructions there will be loaded automatically).
@@ -77,9 +77,18 @@ facts, results, decisions. Never paste full conversations, long command outputs 
 | File | Role | How to update |
 |---|---|---|
 | `docs/PROJECT.md` | Identity: name, description, goals, environment (hardware, OS, versions, network topology without sensitive values) | Edit when something durable changes |
-| `docs/STATUS.md` | Current state, plan with checkboxes, next steps, open questions | **Rewrite** it; keep it short (< ~60 lines) |
+| `docs/STATUS.md` | Current state, plan with checkboxes, next actions, open questions — follows the tracking convention below | **Rewrite** it; keep it short (< ~60 lines) |
 | `docs/DECISIONS.md` | Decisions **and failures** with the reason | **Append**; one entry each, never delete (mark as superseded instead) |
 | `docs/journal/YYYY-MM-DD-<slug>.md` | One file per session (or per day of work) | Create from `_TEMPLATE.md`, append during the session, 5–20 lines |
+
+**Tracking convention (v1)** — `docs/STATUS.md` is read by a dashboard app (tasktracker), so keep its shape:
+- Front matter at the very top: `suivi: 1` and `etat:` = `en-cours` | `en-pause` | `termine` | `abandonne`.
+  Update `etat` whenever the project changes state (say why in « Où on en est »; for `abandonne`, also in `DECISIONS.md`).
+- Keep the line `**Dernière mise à jour :** YYYY-MM-DD — <machine>` up to date.
+- `## Plan`: top-level checkboxes = the steps (progress is computed from them; sub-items are not counted).
+- `## Prochaines actions`: unchecked checkboxes, most urgent first, concrete and actionable. Remove done ones.
+  Write `- aucune` when nothing is expected (e.g. finished project).
+- `## Questions ouvertes / bloquants`: one bullet per question or blocker (`- aucun` if none).
 
 Rules:
 - Every attempt that **failed** goes into `DECISIONS.md` with the cause (`❌ Tried X → failed because Y`),
