@@ -89,6 +89,9 @@ facts, results, decisions. Never paste full conversations, long command outputs 
 - `## Prochaines actions`: unchecked checkboxes, most urgent first, concrete and actionable. Remove done ones.
   Write `- aucune` when nothing is expected (e.g. finished project).
 - `## Questions ouvertes / bloquants`: one bullet per question or blocker (`- aucun` if none).
+- `STATUS.md` can change on GitHub at any time: the tasktracker app commits plan checkboxes directly.
+  **Before each edit of `STATUS.md`**, run `git pull --rebase --autostash` again and re-read the file; never
+  rewrite it from memory of the session. On conflict, stop and explain it to the user.
 
 Rules:
 - Every attempt that **failed** goes into `DECISIONS.md` with the cause (`❌ Tried X → failed because Y`),
